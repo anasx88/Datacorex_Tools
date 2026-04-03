@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datacorex Tools Suite V5.0.0 - User Manual</title>
+    <style>
+        :root {
+            --primary: #3730A3;
+            --primary-light: #EEF2FF;
+            --secondary: #0EA5E9;
+            --accent: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --dark: #1E293B;
+            --gray: #64748B;
+            --light-gray: #F1F5F9;
+            --border: #E2E8F0;
+            --text: #334155;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-gray);
+            color: var(--text);
+            line-height: 1.8;
+        }
+        body[dir="ltr"] { direction: ltr; text-align: left; }
+        body[dir="rtl"] { direction: rtl; text-align: right; }
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #4F46E5 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo { display: flex; align-items: center; gap: 15px; }
+        .logo-icon {
+            width: 50px; height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .logo-text h1 { font-size: 22px; font-weight: 700; margin-bottom: 2px; }
+        .logo-text span { font-size: 13px; opacity: 0.9; }
+        .lang-toggle { display: flex; gap: 10px; }
+        .lang-btn {
+            padding: 10px 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .lang-btn:hover, .lang-btn.active { background: white; color: var(--primary); }
+        .container { max-width: 1400px; margin: 0 auto; padding: 30px; display: flex; gap: 30px; }
+        .sidebar { width: 300px; flex-shrink: 0; position: sticky; top: 100px; height: calc(100vh - 130px); overflow-y: auto; }
+        .sidebar-card { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .sidebar-title { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid var(--primary-light); }
+        .nav-list { list-style: none; }
+        .nav-item { margin-bottom: 5px; }
+        .nav-link { display: block; padding: 10px 12px; color: var(--text); text-decoration: none; border-radius: 8px; font-size: 13px; transition: all 0.2s; }
+        .nav-link:hover { background: var(--primary-light); color: var(--primary); }
+        .nav-link.active { background: var(--primary); color: white; }
+        .nav-link .num { display: inline-flex; width: 22px; height: 22px; background: var(--primary-light); color: var(--primary); border-radius: 5px; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; margin-left: 8px; }
+        body[dir="ltr"] .nav-link .num { margin-left: 0; margin-right: 8px; }
+        .main-content { flex: 1; min-width: 0; }
+        .content-section { background: white; border-radius: 16px; padding: 40px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .section-header { margin-bottom: 30px; padding-bottom: 20px; border-bottom: 3px solid var(--primary-light); }
+        .section-header h2 { font-size: 28px; color: var(--primary); margin-bottom: 10px; }
+        .section-header p { color: var(--gray); font-size: 15px; }
+        h3 { font-size: 22px; color: var(--dark); margin: 30px 0 15px; padding-right: 15px; border-right: 4px solid var(--secondary); }
+        body[dir="ltr"] h3 { padding-right: 0; padding-left: 15px; border-right: none; border-left: 4px solid var(--secondary); }
+        h4 { font-size: 18px; color: var(--primary); margin: 25px 0 12px; }
+        h5 { font-size: 15px; color: var(--dark); margin: 20px 0 10px; }
+        p { margin-bottom: 15px; font-size: 15px; }
+        .info-box { background: var(--primary-light); border-right: 4px solid var(--primary); padding: 20px; border-radius: 10px; margin: 20px 0; }
+        body[dir="ltr"] .info-box { border-right: none; border-left: 4px solid var(--primary); }
+        .info-box.warning { background: #FEF3C7; border-color: var(--warning); }
+        .info-box.success { background: #D1FAE5; border-color: var(--accent); }
+        .info-box.danger { background: #FEE2E2; border-color: var(--danger); }
+        .info-box-title { font-weight: 700; color: var(--primary); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .table-wrapper { overflow-x: auto; margin: 20px 0; border-radius: 10px; border: 1px solid var(--border); }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th { background: var(--primary); color: white; padding: 14px 16px; text-align: right; font-weight: 600; }
+        body[dir="ltr"] th { text-align: left; }
+        td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+        tr:nth-child(even) { background: var(--light-gray); }
+        tr:hover { background: var(--primary-light); }
+        .code-block { background: var(--dark); color: #E2E8F0; padding: 20px; border-radius: 10px; font-family: 'Courier New', monospace; font-size: 13px; overflow-x: auto; margin: 20px 0; direction: ltr; text-align: left; }
+        .example-card { background: #FAFAFA; border: 1px solid var(--border); border-radius: 12px; padding: 25px; margin: 20px 0; }
+        .example-header { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed var(--border); }
+        .example-num { width: 32px; height: 32px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+        .example-title { font-weight: 700; color: var(--dark); font-size: 16px; }
+        .example-section { margin: 12px 0; }
+        .example-label { font-weight: 600; color: var(--primary); font-size: 13px; margin-bottom: 5px; }
+        ul, ol { margin: 15px 0; padding-right: 25px; }
+        body[dir="ltr"] ul, body[dir="ltr"] ol { padding-right: 0; padding-left: 25px; }
+        li { margin-bottom: 8px; font-size: 15px; }
+        .flow-diagram { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; padding: 25px; background: var(--primary-light); border-radius: 12px; margin: 20px 0; }
+        .flow-step { background: white; padding: 12px 20px; border-radius: 8px; font-weight: 600; color: var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .flow-arrow { color: var(--primary); font-size: 20px; }
+        .tag { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin: 3px; }
+        .tag-primary { background: var(--primary-light); color: var(--primary); }
+        .tag-success { background: #D1FAE5; color: #065F46; }
+        .tag-warning { background: #FEF3C7; color: #92400E; }
+        .tag-danger { background: #FEE2E2; color: #991B1B; }
+        .tool-card { background: linear-gradient(135deg, #FAFAFA 0%, #F0F0F0 100%); border: 2px solid var(--border); border-radius: 16px; padding: 30px; margin: 25px 0; }
+        .tool-header-card { display: flex; align-items: center; gap: 20px; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--border); }
+        .tool-icon { width: 60px; height: 60px; background: var(--primary); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 28px; color: white; }
+        .tool-title-card h3 { margin: 0; border: none; padding: 0; }
+        .tool-title-card span { color: var(--gray); font-size: 13px; }
+        @media (max-width: 1024px) { .sidebar { display: none; } .container { padding: 20px; } .content-section { padding: 25px; } }
+        @media (max-width: 768px) { .header-content { flex-direction: column; text-align: center; } .section-header h2 { font-size: 22px; } }
+        @media print { .header, .sidebar, .lang-toggle { display: none; } .content-section { box-shadow: none; page-break-inside: avoid; } }
+        .lang-content { display: none; }
+        .lang-content.active { display: block; }
+    </style>
+</head>
+<body dir="rtl">
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📘</div>
+                <div class="logo-text">
+                    <h1>دليل المستخدم الرسمي</h1>
+                    <span>Datacorex Tools Suite V5.0.0</span>
+                </div>
+            </div>
+            <div class="lang-toggle">
+                <button class="lang-btn active" onclick="setLang('ar')">العربية</button>
+                <button class="lang-btn" onclick="setLang('en')">English</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <div class="sidebar-title">المحتويات</div>
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="#intro" class="nav-link active"><span class="num">1</span>مقدمة النظام</a></li>
+                    <li class="nav-item"><a href="#tools-summary" class="nav-link"><span class="num">2</span>ملخص الأدوات</a></li>
+                    <li class="nav-item"><a href="#merge-files" class="nav-link"><span class="num">3</span>Merge Files</a></li>
+                    <li class="nav-item"><a href="#compare-files" class="nav-link"><span class="num">4</span>Compare Files</a></li>
+                    <li class="nav-item"><a href="#duplicate-finder" class="nav-link"><span class="num">5</span>Duplicate Finder</a></li>
+                    <li class="nav-item"><a href="#smart-summary" class="nav-link"><span class="num">6</span>Smart Summary Builder</a></li>
+                    <li class="nav-item"><a href="#advanced-filter" class="nav-link"><span class="num">7</span>Advanced Filter & Extract</a></li>
+                    <li class="nav-item"><a href="#split-column" class="nav-link"><span class="num">8</span>Split by Column</a></li>
+                    <li class="nav-item"><a href="#merge-columns" class="nav-link"><span class="num">9</span>Merge Columns</a></li>
+                    <li class="nav-item"><a href="#name-check" class="nav-link"><span class="num">10</span>Name Check</a></li>
+                    <li class="nav-item"><a href="#smart-cleaner" class="nav-link"><span class="num">11</span>Smart Data Cleaner</a></li>
+                    <li class="nav-item"><a href="#tool-selection" class="nav-link"><span class="num">12</span>اختيار الأداة</a></li>
+                    <li class="nav-item"><a href="#best-sequence" class="nav-link"><span class="num">13</span>التسلسل الأمثل</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <!-- Section 1: Introduction -->
+            <section class="content-section" id="intro">
+                <div class="section-header">
+                    <h2>📘 مقدمة النظام</h2>
+                    <p>نسخة تشغيلية — أسلوب دليل مصنع</p>
+                </div>
+
+                <div class="lang-content ar active">
+                    <h3>1) التعريف بالأداة (Product Definition)</h3>
+                    
+                    <p><strong>Datacorex Tools Suite V5.0.0</strong> هو نظام متكامل لمعالجة بيانات Excel يعمل محليًا (Local Processing) داخل المتصفح بدون تثبيت أو رفع ملفات.</p>
+                    
+                    <div class="info-box">
+                        <div class="info-box-title">📋 نوع المنتج</div>
+                        <p>نظام أتمتة بيانات (Data Automation System)</p>
+                    </div>
+                    
+                    <div class="info-box">
+                        <div class="info-box-title">💻 بيئة التشغيل</div>
+                        <p>متصفح (Browser-Based Application)</p>
+                    </div>
+                    
+                    <div class="info-box success">
+                        <div class="info-box-title">🎯 الهدف الأساسي</div>
+                        <p>تقليل العمل اليدوي على Excel وتحويل العمليات المتكررة إلى تنفيذ آلي فوري</p>
+                    </div>
+
+                    <h4>الخصائص الأساسية:</h4>
+                    <ul>
+                        <li><strong>تشغيل بدون إنترنت (Offline Mode):</strong> يعمل بالكامل داخل المتصفح بدون اتصال بالخادم</li>
+                        <li><strong>معالجة محلية (Privacy-first):</strong> البيانات لا تغادر جهازك أبدًا</li>
+                        <li><strong>واجهة متعددة الأدوات (Multi-Tool Suite):</strong> 9 أدوات متخصصة في نظام واحد</li>
+                        <li><strong>دعم لغتين (AR / EN):</strong> واجهة عربية وإنجليزية كاملة</li>
+                        <li><strong>لا يتطلب تثبيت:</strong> يعمل مباشرة من الملف</li>
+                    </ul>
+
+                    <h3>2) بماذا تُستخدم (Use Cases)</h3>
+                    
+                    <p>الأداة مخصصة لـ <strong>إدارة وتحليل وتنظيف بيانات Excel</strong> عبر 9 أدوات رئيسية:</p>
+                    
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>الأداة</th><th>الوظيفة</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Merge Files</td><td>دمج ملفات Excel</td></tr>
+                                <tr><td>Compare Files</td><td>مقارنة نسختين</td></tr>
+                                <tr><td>Duplicate Finder</td><td>اكتشاف التكرار</td></tr>
+                                <tr><td>Smart Summary Builder</td><td>إنشاء ملخصات تحليلية</td></tr>
+                                <tr><td>Advanced Filter & Extract</td><td>تصفية متقدمة</td></tr>
+                                <tr><td>Split by Column</td><td>تقسيم البيانات</td></tr>
+                                <tr><td>Merge Columns</td><td>دمج أعمدة (بديل VLOOKUP)</td></tr>
+                                <tr><td>Name Check</td><td>التحقق بين قائمتين</td></tr>
+                                <tr><td>Smart Data Cleaner</td><td>تنظيف البيانات</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>الاستخدامات العملية:</h4>
+                    <ul>
+                        <li>تجهيز تقارير تشغيلية</li>
+                        <li>تدقيق البيانات (Data Audit)</li>
+                        <li>تنظيف قواعد البيانات</li>
+                        <li>تحليل الأداء (KPI / Aggregations)</li>
+                        <li>مقارنة الإصدارات</li>
+                        <li>إعداد ملفات الحج / الموارد / العمليات</li>
+                    </ul>
+
+                    <h3>3) أمثلة للاستخدام (Practical Examples)</h3>
+                    
+                    <div class="example-card">
+                        <div class="example-header">
+                            <div class="example-num">1</div>
+                            <div class="example-title">دمج ملفات</div>
+                        </div>
+                        <div class="example-section">
+                            <div class="example-label">المدخلات:</div>
+                            <p>10 ملفات Excel من إدارات مختلفة</p>
+                        </div>
+                        <div class="example-section">
+                            <div class="example-label">التنفيذ:</div>
+                            <p>اختيار Merge Files → رفع الملفات → تشغيل</p>
+                        </div>
+                        <div class="example-section">
+                            <div class="example-label">الناتج:</div>
+                            <p>ملف واحد يحتوي كل البيانات + عمود مصدر</p>
+                        </div>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-header">
+                            <div class="example-num">2</div>
+                            <div class="example-title">اكتشاف التكرار</div>
+                        </div>
+                        <div class="example-section">
+                            <div class="example-label">المدخلات:</div>
+                            <p>ملف يحتوي 50,000 صف</p>
+                        </div>
+                        <div class="example-section">
+                            <div class="example-label">التنفيذ:</div>
+                            <p>اختيار Duplicate Finder → تحديد عمود (ID أو Name)</p>
+                        </div>
+                        <div class="example-section">
+                            <div class="example-label">الناتج:</div>
+                            <p>Cleaned_Data (بيانات نظيفة) + Duplicates (المكررات) + Run_Summary</p>
+                        </div>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-header">
+                            <div class="example-num">3</div>
+                            <div class="example-title">تحليل بيانات</div>
+                        </div>
+                        <div class="example-section">
+                            <div class="example-label">المدخلات:</div>
+                            <p>بيانات مبيعات</p>
+                        </div>
+                        <div class="example-section">
+                            <div class="example-label">التنفيذ:</div>
+                            <p>Smart Summary Builder → Group by (Region) → Metrics (Sum, Count, Avg)</p>
+                        </div>
+                        <div class="example-section">
+                            <div class="example-label">الناتج:</div>
+                            <p>تقرير مجمع جاهز بدون معادلات</p>
+                        </div>
+                    </div>
+
+                    <h3>4) النتائج المتوقعة (Expected Outputs)</h3>
+                    
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>النوع</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Cleaned_Data</td><td>بيانات بعد التنظيف</td></tr>
+                                <tr><td>Duplicates</td><td>الصفوف المكررة</td></tr>
+                                <tr><td>Differences</td><td>الفروقات بين الملفات</td></tr>
+                                <tr><td>Run_Summary</td><td>ملخص التشغيل</td></tr>
+                                <tr><td>Split Files</td><td>ملفات مقسمة</td></tr>
+                                <tr><td>Aggregated Report</td><td>ملخص إحصائي</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>5) خطوات الاستخدام (Operating Procedure)</h3>
+                    
+                    <h4>🔧 الخطوات القياسية (Standard Workflow):</h4>
+                    <ol>
+                        <li><strong>اختيار الأداة:</strong> من القائمة الجانبية - كل أداة لها وظيفة محددة</li>
+                        <li><strong>رفع البيانات:</strong> اختيار ملف / ملفات Excel - تحديد Sheet (إن وجد)</li>
+                        <li><strong>ضبط الإعدادات:</strong> حسب الأداة: تحديد Key، اختيار الأعمدة، تحديد الشروط، اختيار وضع التشغيل</li>
+                        <li><strong>تنفيذ العملية:</strong> الضغط على Run / Execute</li>
+                        <li><strong>تحميل النتائج:</strong> يتم إنشاء الملف تلقائيًا - تحميل مباشر</li>
+                    </ol>
+
+                    <h4>نموذج تدفق التشغيل (Operational Flow):</h4>
+                    <div class="flow-diagram">
+                        <div class="flow-step">Upload File(s)</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Select Tool</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Configure Settings</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Run Engine</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Generate Output</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Download Result</div>
+                    </div>
+
+                    <h4>قواعد تشغيل مهمة (Critical Rules):</h4>
+                    
+                    <div class="info-box danger">
+                        <div class="info-box-title">🛑 Hard Stop (إيقاف إجباري)</div>
+                        <p>يحدث عند: مفاتيح مفقودة، مفاتيح مكررة، عدم توافق البيانات</p>
+                        <p>➡️ يتم إصدار تقرير بدل النتيجة</p>
+                    </div>
+                    
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Soft Warning (تحذير)</div>
+                        <p>البيانات غير مثالية - يتم التنفيذ مع تنبيه</p>
+                    </div>
+                    
+                    <div class="info-box success">
+                        <div class="info-box-title">🔒 Local Processing</div>
+                        <p>لا يتم رفع البيانات لأي سيرفر - كل العمليات محلية بالكامل</p>
+                    </div>
+
+                    <h3>🔹 التقييم التنفيذي (Executive Insight)</h3>
+                    
+                    <div class="info-box success">
+                        <div class="info-box-title">💎 القيمة الحقيقية</div>
+                        <ul>
+                            <li>تقليل وقت العمل اليدوي بنسبة عالية</li>
+                            <li>توحيد العمليات</li>
+                            <li>تقليل الأخطاء البشرية</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-box">
+                        <div class="info-box-title">⚡ نقطة القوة</div>
+                        <p style="font-size: 18px; font-weight: 700; text-align: center; margin: 15px 0;">"Upload → Run → Done"</p>
+                    </div>
+                </div>
+
+                <div class="lang-content en">
+                    <h3>1) Product Definition</h3>
+                    
+                    <p><strong>Datacorex Tools Suite V5.0.0</strong> is an integrated Excel data processing system that runs locally (Local Processing) inside the browser without installation or file uploads.</p>
+                    
+                    <div class="info-box">
+                        <div class="info-box-title">📋 Product Type</div>
+                        <p>Data Automation System</p>
+                    </div>
+                    
+                    <div class="info-box">
+                        <div class="info-box-title">💻 Environment</div>
+                        <p>Browser-Based Application</p>
+                    </div>
+                    
+                    <div class="info-box success">
+                        <div class="info-box-title">🎯 Primary Goal</div>
+                        <p>Reduce manual Excel work and transform repetitive operations into instant automated execution</p>
+                    </div>
+
+                    <h4>Key Features:</h4>
+                    <ul>
+                        <li><strong>Offline Mode:</strong> Works entirely within the browser without server connection</li>
+                        <li><strong>Privacy-first:</strong> Data never leaves your device</li>
+                        <li><strong>Multi-Tool Suite:</strong> 9 specialized tools in one system</li>
+                        <li><strong>Bilingual (AR / EN):</strong> Full Arabic and English interface</li>
+                        <li><strong>No Installation Required:</strong> Works directly from the file</li>
+                    </ul>
+
+                    <h3>2) Use Cases</h3>
+                    
+                    <p>The tool is designed for <strong>Excel data management, analysis, and cleaning</strong> through 9 main tools:</p>
+                    
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>Tool</th><th>Function</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Merge Files</td><td>Merge Excel files</td></tr>
+                                <tr><td>Compare Files</td><td>Compare two versions</td></tr>
+                                <tr><td>Duplicate Finder</td><td>Detect duplicates</td></tr>
+                                <tr><td>Smart Summary Builder</td><td>Create analytical summaries</td></tr>
+                                <tr><td>Advanced Filter & Extract</td><td>Advanced filtering</td></tr>
+                                <tr><td>Split by Column</td><td>Split data</td></tr>
+                                <tr><td>Merge Columns</td><td>Merge columns (VLOOKUP alternative)</td></tr>
+                                <tr><td>Name Check</td><td>Verify between two lists</td></tr>
+                                <tr><td>Smart Data Cleaner</td><td>Data cleaning</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>Practical Applications:</h4>
+                    <ul>
+                        <li>Preparing operational reports</li>
+                        <li>Data auditing</li>
+                        <li>Database cleaning</li>
+                        <li>Performance analysis (KPI / Aggregations)</li>
+                        <li>Version comparison</li>
+                        <li>Preparing Hajj / resources / operations files</li>
+                    </ul>
+
+                    <h3>3) Practical Examples</h3>
+                    
+                    <div class="example-card">
+                        <div class="example-header">
+                            <div class="example-num">1</div>
+                            <div class="example-title">Merge Files</div>
+                        </div>
+                        <div class="example-section">
+                            <div class="example-label">Inputs:</div>
+                            <p>10 Excel files from different departments</p>
+                        </div>
+                        <div class="example-section">
+                            <div class="example-label">Execution:</div>
+                            <p>Select Merge Files → Upload files → Run</p>
+                        </div>
+                        <div class="example-section">
+                            <div class="example-label">Output:</div>
+                            <p>One file containing all data + source column</p>
+                        </div>
+                    </div>
+
+                    <h3>4) Expected Outputs</h3>
+                    
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>Type</th><th>Description</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Cleaned_Data</td><td>Data after cleaning</td></tr>
+                                <tr><td>Duplicates</td><td>Duplicate rows</td></tr>
+                                <tr><td>Differences</td><td>Differences between files</td></tr>
+                                <tr><td>Run_Summary</td><td>Execution summary</td></tr>
+                                <tr><td>Split Files</td><td>Split files</td></tr>
+                                <tr><td>Aggregated Report</td><td>Statistical summary</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>5) Operating Procedure</h3>
+                    
+                    <h4>🔧 Standard Workflow:</h4>
+                    <ol>
+                        <li><strong>Select Tool:</strong> From sidebar - each tool has a specific function</li>
+                        <li><strong>Upload Data:</strong> Select Excel file(s) - specify Sheet (if applicable)</li>
+                        <li><strong>Configure Settings:</strong> According to tool: specify Key, select columns, set conditions, choose run mode</li>
+                        <li><strong>Execute Operation:</strong> Click Run / Execute</li>
+                        <li><strong>Download Results:</strong> File is created automatically - direct download</li>
+                    </ol>
+
+                    <h4>Operational Flow:</h4>
+                    <div class="flow-diagram">
+                        <div class="flow-step">Upload File(s)</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Select Tool</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Configure Settings</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Run Engine</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Generate Output</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Download Result</div>
+                    </div>
+
+                    <h3>🔹 Executive Insight</h3>
+                    
+                    <div class="info-box success">
+                        <div class="info-box-title">💎 True Value</div>
+                        <ul>
+                            <li>Significantly reduce manual work time</li>
+                            <li>Standardize operations</li>
+                            <li>Reduce human errors</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-box">
+                        <div class="info-box-title">⚡ Key Strength</div>
+                        <p style="font-size: 18px; font-weight: 700; text-align: center; margin: 15px 0;">"Upload → Run → Done"</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Tools Summary -->
+            <section class="content-section" id="tools-summary">
+                <div class="section-header">
+                    <h2>📋 ملخص الأدوات التسع</h2>
+                    <p>نظرة سريعة على جميع أدوات النظام</p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الرقم</th>
+                                <th>الأداة</th>
+                                <th>الوظيفة</th>
+                                <th>حالة الاستخدام</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td><strong>Merge Files</strong></td><td>دمج عدة ملفات Excel في ملف واحد</td><td>تجميع بيانات من مصادر متعددة</td></tr>
+                            <tr><td>2</td><td><strong>Compare Files</strong></td><td>مقارنة ملفين وإظهار الفروقات</td><td>تدقيق التغييرات بين الإصدارات</td></tr>
+                            <tr><td>3</td><td><strong>Duplicate Finder</strong></td><td>اكتشاف ومعالجة البيانات المكررة</td><td>تنظيف قواعد البيانات</td></tr>
+                            <tr><td>4</td><td><strong>Smart Summary Builder</strong></td><td>إنشاء تقارير إحصائية وتحليلية</td><td>تحليل الأداء والمؤشرات</td></tr>
+                            <tr><td>5</td><td><strong>Advanced Filter & Extract</strong></td><td>تصفية متقدمة بشروط معقدة</td><td>استخراج بيانات محددة</td></tr>
+                            <tr><td>6</td><td><strong>Split by Column</strong></td><td>تقسيم ملف إلى عدة ملفات</td><td>توزيع البيانات حسب الفئات</td></tr>
+                            <tr><td>7</td><td><strong>Merge Columns</strong></td><td>دمج أعمدة من ملفين (بديل VLOOKUP)</td><td>ربط البيانات بين الجداول</td></tr>
+                            <tr><td>8</td><td><strong>Name Check</strong></td><td>التحقق من تطابق الأسماء بين قائمتين</td><td>التدقيق في قوائم الأسماء</td></tr>
+                            <tr><td>9</td><td><strong>Smart Data Cleaner</strong></td><td>تنظيف ذكي للبيانات</td><td>توحيد وتحسين جودة البيانات</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Tool 1: Merge Files -->
+            <section class="content-section" id="merge-files">
+                <div class="tool-card">
+                    <div class="tool-header-card">
+                        <div class="tool-icon">🔗</div>
+                        <div class="tool-title-card">
+                            <h3>1) Merge Files — دمج الملفات</h3>
+                            <span>دمج عدة ملفات Excel في ملف واحد موحد</span>
+                        </div>
+                    </div>
+
+                    <div class="lang-content ar active">
+                        <h4>1) تعريف الأداة (Tool Definition)</h4>
+                        <p><strong>Merge Files</strong> هي أداة تتيح دمج عدة ملفات Excel في ملف واحد موحد، مع الحفاظ على هيكل البيانات وإضافة عمود يحدد مصدر كل صف.</p>
+                        
+                        <h5>ما هي الأداة؟</h5>
+                        <p>أداة دمج متقدمة تعمل على مستوى الأعمدة والصفوف، تدعم:</p>
+                        <ul>
+                            <li>الدمج حسب ترتيب الأعمدة (Column Order)</li>
+                            <li>الدمج حسب أسماء الأعمدة (Column Name)</li>
+                            <li>الدمج مع ربط المفاتيح (Key-Based Merge)</li>
+                        </ul>
+
+                        <h5>ما دورها داخل النظام؟</h5>
+                        <p>تعمل كمركز تجميع البيانات، حيث تجمع البيانات المبعثرة من مصادر متعددة في ملف مركزي واحد.</p>
+
+                        <h5>ما المشكلة التي تعالجها؟</h5>
+                        <ul>
+                            <li>تكرار العمل اليدوي عند دمج الملفات</li>
+                            <li>اختلاف ترتيب الأعمدة بين الملفات</li>
+                            <li>فقدان مصدر البيانات الأصلي</li>
+                            <li>صعوبة تتبع البيانات بعد الدمج</li>
+                        </ul>
+
+                        <h5>منطقها التشغيلي الأساسي:</h5>
+                        <div class="code-block">Read Files → Analyze Headers → Map Columns → Merge Rows → Add Source Column → Export</div>
+
+                        <h4>2) بماذا تُستخدم (Use Cases)</h4>
+                        <h5>الاستخدامات الرئيسية:</h5>
+                        <ul>
+                            <li>تجميع تقارير شهرية من عدة أقسام</li>
+                            <li>دمج بيانات العملاء من مصادر متعددة</li>
+                            <li>تجميع نتائج الاستبيانات</li>
+                            <li>دمج قوائم المخزون</li>
+                        </ul>
+
+                        <h5>متى يختار المستخدم هذه الأداة؟</h5>
+                        <ul>
+                            <li>عند وجود بيانات مبعثرة في عدة ملفات</li>
+                            <li>عند الحاجة لملف مركزي للتحليل</li>
+                            <li>عند تكرار عملية الدمج بشكل دوري</li>
+                        </ul>
+
+                        <h5>متى لا تكون هذه الأداة هي الاختيار الأفضل؟</h5>
+                        <ul>
+                            <li>عند الحاجة لمقارنة البيانات (استخدم Compare Files)</li>
+                            <li>عند وجود تكرار يحتاج معالجة (استخدم Duplicate Finder)</li>
+                            <li>عند الحاجة لتصفية البيانات أولاً (استخدم Advanced Filter)</li>
+                        </ul>
+
+                        <h4>3) أمثلة للاستخدام (Practical Examples)</h4>
+
+                        <div class="example-card">
+                            <div class="example-header">
+                                <div class="example-num">1</div>
+                                <div class="example-title">تجميع تقارير المبيعات الشهرية</div>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">المشكلة:</div>
+                                <p>10 ملفات Excel من 10 فروع، كل فرع يرسل تقريره الشهري بشكل منفصل</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">المدخلات:</div>
+                                <p>ملفات Excel بأسماء: Branch_Jan.xlsx, Branch_Feb.xlsx, ...</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">الإجراء:</div>
+                                <p>رفع جميع الملفات → اختيار وضع Column Name → تشغيل</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">الناتج:</div>
+                                <p>ملف واحد يحتوي جميع المبيعات + عمود Source يوضح الفرع</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">متى يكون هذا المثال مفيدًا:</div>
+                                <p>في نهاية كل شهر عند تجميع التقارير</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">ملاحظة تشغيلية:</div>
+                                <p>تأكد من تطابق أسماء الأعمدة في جميع الملفات</p>
+                            </div>
+                        </div>
+
+                        <div class="example-card">
+                            <div class="example-header">
+                                <div class="example-num">2</div>
+                                <div class="example-title">دمج قواعد بيانات العملاء</div>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">المشكلة:</div>
+                                <p>قاعدة بيانات العملاء موزعة على 3 أنظمة مختلفة (CRM، الموقع، الهاتف)</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">المدخلات:</div>
+                                <p>3 ملفات: CRM_Customers.xlsx, Website_Leads.xlsx, Phone_Inquiries.xlsx</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">الإجراء:</div>
+                                <p>رفع الملفات → اختيار وضع Key-Based Merge → تحديد عمود Email كمفتاح</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">الناتج:</div>
+                                <p>قاعدة بيانات موحدة بدون تكرار</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">متى يكون هذا المثال مفيدًا:</div>
+                                <p>عند دمج أنظمة متعددة أو ترحيل البيانات</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">ملاحظة تشغيلية:</div>
+                                <p>استخدم Duplicate Finder بعد الدمج للتأكد من عدم وجود تكرار</p>
+                            </div>
+                        </div>
+
+                        <div class="example-card">
+                            <div class="example-header">
+                                <div class="example-num">3</div>
+                                <div class="example-title">تجميع نتائج الاستبيانات</div>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">المشكلة:</div>
+                                <p>100 ملف Excel من استبيانات موزعة على فريق البحث</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">المدخلات:</div>
+                                <p>ملفات متعددة بنفس الهيكل</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">الإجراء:</div>
+                                <p>رفع جميع الملفات → Column Order → تشغيل</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">الناتج:</div>
+                                <p>ملف واحد يحتوي جميع الردود</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">متى يكون هذا المثال مفيدًا:</div>
+                                <p>في مشاريع البحث والتطوير</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">ملاحظة تشغيلية:</div>
+                                <p>النظام يدعم حتى 100 ملف في المرة الواحدة</p>
+                            </div>
+                        </div>
+
+                        <div class="example-card">
+                            <div class="example-header">
+                                <div class="example-num">4</div>
+                                <div class="example-title">دمج قوائم المخزون</div>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">المشكلة:</div>
+                                <p>مخزون موزع على مستودعات متعددة، كل مستودع له ملفه</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">المدخلات:</div>
+                                <p>ملفات مخزون من كل مستودع</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">الإجراء:</div>
+                                <p>رفع الملفات → Key-Based Merge → SKU كمفتاح</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">الناتج:</div>
+                                <p>تقرير مخزون شامل مع كميات من كل موقع</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">متى يكون هذا المثال مفيدًا:</div>
+                                <p>للتحكم في المخزون وإدارة سلسلة التوريد</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">ملاحظة تشغيلية:</div>
+                                <p>استخدم Smart Summary Builder لحساب الإجماليات</p>
+                            </div>
+                        </div>
+
+                        <div class="example-card">
+                            <div class="example-header">
+                                <div class="example-num">5</div>
+                                <div class="example-title">تجميع بيانات الموظفين</div>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">المشكلة:</div>
+                                <p>بيانات الموظفين في ملفات منفصلة حسب القسم</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">المدخلات:</div>
+                                <p>ملفات: HR_Employees.xlsx, IT_Employees.xlsx, Sales_Employees.xlsx</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">الإجراء:</div>
+                                <p>رفع الملفات → Column Name → تشغيل</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">الناتج:</div>
+                                <p>قاعدة بيانات موظفين شاملة</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">متى يكون هذا المثال مفيدًا:</div>
+                                <p>لإدارة الموارد البشرية</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">ملاحظة تشغيلية:</div>
+                                <p>يمكن استخدام Split by Column لاحقًا لفصلها حسب القسم</p>
+                            </div>
+                        </div>
+
+                        <div class="example-card">
+                            <div class="example-header">
+                                <div class="example-num">6</div>
+                                <div class="example-title">دمج بيانات المالية</div>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">المشكلة:</div>
+                                <p>تقارير مالية من أنظمة محاسبية مختلفة</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">المدخلات:</div>
+                                <p>ملفات من ERP، النظام المحاسبي، Excel يدوي</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">الإجراء:</div>
+                                <p>رفع الملفات → تحديد رأس الصف → Column Name</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">الناتج:</div>
+                                <p>تقرير مالي شامل</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">متى يكون هذا المثال مفيدًا:</div>
+                                <p>لإعداد التقارير المالية الشهرية والسنوية</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">ملاحظة تشغيلية:</div>
+                                <p>تأكد من توحيد تنسيق التواريخ والعملات</p>
+                            </div>
+                        </div>
+
+                        <div class="example-card">
+                            <div class="example-header">
+                                <div class="example-num">7</div>
+                                <div class="example-title">تجميع بيانات الطلاب</div>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">المشكلة:</div>
+                                <p>بيانات الطلاب موزعة على ملفات حسب الصف أو الفصل</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">المدخلات:</div>
+                                <p>ملفات من نظام إدارة المدرسة</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">الإجراء:</div>
+                                <p>رفع الملفات → Column Order → تشغيل</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">الناتج:</div>
+                                <p>قاعدة بيانات الطلاب الكاملة</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">متى يكون هذا المثال مفيدًا:</div>
+                                <p>في المؤسسات التعليمية</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">ملاحظة تشغيلية:</div>
+                                <p>استخدم عمود Source لتحديد الصف/الفصل</p>
+                            </div>
+                        </div>
+
+                        <div class="example-card">
+                            <div class="example-header">
+                                <div class="example-num">8</div>
+                                <div class="example-title">دمج بيانات المشاريع</div>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">المشكلة:</div>
+                                <p>بيانات مشاريع متعددة في ملفات منفصلة</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">المدخلات:</div>
+                                <p>ملفات بيانات المشاريع</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">الإجراء:</div>
+                                <p>رفع الملفات → Key-Based Merge → Project_ID كمفتاح</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">الناتج:</div>
+                                <p>لوحة تحكم شاملة للمشاريع</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">متى يكون هذا المثال مفيدًا:</div>
+                                <p>لإدارة المحافظ المشروعية</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">ملاحظة تشغيلية:</div>
+                                <p>استخدم Smart Summary Builder لتحليل حالة المشاريع</p>
+                            </div>
+                        </div>
+
+                        <h4>4) النتائج المتوقعة (Expected Outputs)</h4>
+                        
+                        <h5>أنواع الملفات الناتجة:</h5>
+                        <ul>
+                            <li>ملف Excel واحد (.xlsx) يحتوي جميع البيانات</li>
+                            <li>عمود Source يحدد مصدر كل صف</li>
+                        </ul>
+
+                        <h5>أوراق العمل (Sheets) المحتملة:</h5>
+                        <ul>
+                            <li><strong>Merged_Data:</strong> البيانات المدمجة الرئيسية</li>
+                            <li><strong>Run_Summary:</strong> ملخص عملية الدمج</li>
+                            <li><strong>Column_Mapping:</strong> خريطة تطابق الأعمدة</li>
+                        </ul>
+
+                        <h5>ما الذي سيجده المستخدم في النتيجة؟</h5>
+                        <ul>
+                            <li>جميع الصفوف من جميع الملفات</li>
+                            <li>عمود Source يوضح الملف المصدر</li>
+                            <li>الأعمدة موحدة ومتوافقة</li>
+                        </ul>
+
+                        <h5>متى تكون النتيجة مباشرة؟ ومتى تكون تقريرًا؟</h5>
+                        <ul>
+                            <li><strong>مباشرة:</strong> عند نجاح الدمج بدون مشاكل</li>
+                            <li><strong>تقرير:</strong> عند وجود تحذيرات (اختلاف في الأعمدة)</li>
+                        </ul>
+
+                        <h4>5) خطوات الاستخدام (Operating Procedure)</h4>
+                        
+                        <h5>قبل التشغيل:</h5>
+                        <ol>
+                            <li>تأكد من أن جميع الملفات بصيغة Excel (.xlsx أو .xls)</li>
+                            <li>راجع أسماء الأعمدة للتأكد من التطابق</li>
+                            <li>حدد نوع الدمج المطلوب (Column Order / Column Name / Key-Based)</li>
+                        </ol>
+
+                        <h5>أثناء الإعداد:</h5>
+                        <ol>
+                            <li>رفع الملفات (drag & drop أو اختيار)</li>
+                            <li>تحديد صف الرأس (Header Row) لكل ملف</li>
+                            <li>اختيار وضع الدمج</li>
+                            <li>تحديد المفتاح (لـ Key-Based Merge)</li>
+                        </ol>
+
+                        <h5>أثناء التنفيذ:</h5>
+                        <ol>
+                            <li>الضغط على Run Merge</li>
+                            <li>مراقبة شريط التقدم</li>
+                            <li>مراجعة أي تحذيرات تظهر</li>
+                        </ol>
+
+                        <h5>بعد التنفيذ:</h5>
+                        <ol>
+                            <li>تحميل الملف الناتج</li>
+                            <li>مراجعة عمود Source</li>
+                            <li>التحقق من عدد الصفوف</li>
+                        </ol>
+
+                        <h5>التحقق من النجاح:</h5>
+                        <ul>
+                            <li>عدد الصفوف = مجموع صفوف جميع الملفات</li>
+                            <li>وجود عمود Source</li>
+                            <li>عدم وجود أعمدة فارغة غير متوقعة</li>
+                        </ul>
+
+                        <h4>6) نموذج التدفق (Flow)</h4>
+                        <div class="flow-diagram">
+                            <div class="flow-step">Upload Files</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">Select Mode</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">Configure Headers</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">Validate</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">Run Merge</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">Download</div>
+                        </div>
+
+                        <h5>شرح كل خطوة:</h5>
+                        <ul>
+                            <li><strong>Upload Files:</strong> رفع الملفات المراد دمجها</li>
+                            <li><strong>Select Mode:</strong> اختيار طريقة الدمج</li>
+                            <li><strong>Configure Headers:</strong> تحديد صفوف العناوين</li>
+                            <li><strong>Validate:</strong> التحقق من توافق الملفات</li>
+                            <li><strong>Run Merge:</strong> تنفيذ عملية الدمج</li>
+                            <li><strong>Download:</strong> تحميل الملف الناتج</li>
+                        </ul>
+
+                        <h4>7) قواعد التشغيل المهمة (Critical Rules)</h4>
+                        
+                        <h5>حالات Hard Stop:</h5>
+                        <ul>
+                            <li>ملفات ليست بصيغة Excel</li>
+                            <li>ملفات فارغة أو تالفة</li>
+                            <li>عدم وجود أعمدة مشتركة (في وضع Column Name)</li>
+                        </ul>
+
+                        <h5>حالات Soft Warning:</h5>
+                        <ul>
+                            <li>اختلاف في ترتيب الأعمدة</li>
+                            <li>وجود أعمدة إضافية في بعض الملفات</li>
+                            <li>اختلاف في تنسيق البيانات</li>
+                        </ul>
+
+                        <h5>القيود:</h5>
+                        <ul>
+                            <li>الحد الأقصى: 100 ملف في المرة الواحدة</li>
+                            <li>الحد الأقصى للصفوف: يعتمد على ذاكرة المتصفح</li>
+                        </ul>
+
+                        <h5>الأخطاء الشائعة:</h5>
+                        <ul>
+                            <li>عدم تحديد صف الرأس بشكل صحيح</li>
+                            <li>اختيار وضع غير مناسب للبيانات</li>
+                            <li>نسيان تحديد المفتاح في Key-Based Merge</li>
+                        </ul>
+
+                        <h5>كيف يتجنبها المستخدم:</h5>
+                        <ul>
+                            <li>معاينة الملفات قبل الدمج</li>
+                            <li>استخدام Column Name عند اختلاف الترتيب</li>
+                            <li>التحقق من وجود المفتاح في جميع الملفات</li>
+                        </ul>
+
+                        <h4>8) تحليل تنفيذي (Executive Insight)</h4>
+                        
+                        <h5>لماذا هذه الأداة مهمة؟</h5>
+                        <p>توفر ساعات من العمل اليدوي في دمج الملفات، وتضمن دقة وتوحيد البيانات.</p>
+
+                        <h5>ما قيمتها التشغيلية؟</h5>
+                        <ul>
+                            <li>تقليل وقت الدمج من ساعات إلى دقائق</li>
+                            <li>تجنب أخطاء النسخ واللصق</li>
+                            <li>الحفاظ على مصدر البيانات</li>
+                        </ul>
+
+                        <h5>كيف تختصر الوقت؟</h5>
+                        <p>بدلاً من فتح كل ملف ونسخ البيانات، يتم دمج جميع الملفات بنقرة واحدة.</p>
+
+                        <h5>كيف تخفف الأخطاء؟</h5>
+                        <ul>
+                            <li>التحقق التلقائي من توافق الأعمدة</li>
+                            <li>إضافة عمود Source للتتبع</li>
+                            <li>معالجة الاختلافات بشكل ذكي</li>
+                        </ul>
+
+                        <h5>ما علاقتها بباقي الأدوات؟</h5>
+                        <ul>
+                            <li><strong>→ Duplicate Finder:</strong> لإزالة التكرار بعد الدمج</li>
+                            <li><strong>→ Smart Summary Builder:</strong> لتحليل البيانات المدمجة</li>
+                            <li><strong>→ Smart Data Cleaner:</strong> لتنظيف البيانات المدمجة</li>
+                        </ul>
+                    </div>
+
+                    <div class="lang-content en">
+                        <h4>1) Tool Definition</h4>
+                        <p><strong>Merge Files</strong> is a tool that allows merging multiple Excel files into one unified file, while preserving data structure and adding a column indicating the source of each row.</p>
+                        
+                        <h5>What is the tool?</h5>
+                        <p>An advanced merging tool that works at column and row levels, supporting:</p>
+                        <ul>
+                            <li>Merging by column order</li>
+                            <li>Merging by column names</li>
+                            <li>Key-based merging</li>
+                        </ul>
+
+                        <h5>Its role in the system?</h5>
+                        <p>Acts as a data collection hub, gathering scattered data from multiple sources into a single central file.</p>
+
+                        <h5>What problem does it solve?</h5>
+                        <ul>
+                            <li>Repetitive manual work when merging files</li>
+                            <li>Different column orders between files</li>
+                            <li>Loss of original data source</li>
+                            <li>Difficulty tracking data after merging</li>
+                        </ul>
+
+                        <h5>Basic operational logic:</h5>
+                        <div class="code-block">Read Files → Analyze Headers → Map Columns → Merge Rows → Add Source Column → Export</div>
+
+                        <h4>2) Use Cases</h4>
+                        <h5>Primary uses:</h5>
+                        <ul>
+                            <li>Collecting monthly reports from multiple departments</li>
+                            <li>Merging customer data from multiple sources</li>
+                            <li>Aggregating survey results</li>
+                            <li>Merging inventory lists</li>
+                        </ul>
+
+                        <h4>3) Practical Examples</h4>
+                        <div class="example-card">
+                            <div class="example-header">
+                                <div class="example-num">1</div>
+                                <div class="example-title">Collecting Monthly Sales Reports</div>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">Problem:</div>
+                                <p>10 Excel files from 10 branches, each branch sends separate monthly report</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">Inputs:</div>
+                                <p>Excel files named: Branch_Jan.xlsx, Branch_Feb.xlsx, ...</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">Procedure:</div>
+                                <p>Upload all files → Select Column Name mode → Run</p>
+                            </div>
+                            <div class="example-section">
+                                <div class="example-label">Output:</div>
+                                <p>One file containing all sales + Source column showing branch</p>
+                            </div>
+                        </div>
+
+                        <h4>4) Expected Outputs</h4>
+                        <h5>Output file types:</h5>
+                        <ul>
+                            <li>Single Excel file (.xlsx) containing all data</li>
+                            <li>Source column identifying each row's origin</li>
+                        </ul>
+
+                        <h4>5) Operating Procedure</h4>
+                        <h5>Before running:</h5>
+                        <ol>
+                            <li>Ensure all files are in Excel format (.xlsx or .xls)</li>
+                            <li>Review column names to ensure matching</li>
+                            <li>Determine required merge type</li>
+                        </ol>
+
+                        <h4>6) Flow Model</h4>
+                        <div class="flow-diagram">
+                            <div class="flow-step">Upload Files</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">Select Mode</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">Configure Headers</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">Validate</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">Run Merge</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">Download</div>
+                        </div>
+
+                        <h4>7) Critical Rules</h4>
+                        <h5>Hard Stop cases:</h5>
+                        <ul>
+                            <li>Files not in Excel format</li>
+                            <li>Empty or corrupted files</li>
+                            <li>No common columns (in Column Name mode)</li>
+                        </ul>
+
+                        <h4>8) Executive Insight</h4>
+                        <h5>Why is this tool important?</h5>
+                        <p>Saves hours of manual work in merging files and ensures data accuracy and standardization.</p>
+
+                        <h5>What is its operational value?</h5>
+                        <ul>
+                            <li>Reduce merge time from hours to minutes</li>
+                            <li>Avoid copy-paste errors</li>
+                            <li>Preserve data source</li>
+                        </ul>
+
+                        <h5>Relationship with other tools:</h5>
+                        <ul>
+                            <li><strong>→ Duplicate Finder:</strong> To remove duplicates after merging</li>
+                            <li><strong>→ Smart Summary Builder:</strong> To analyze merged data</li>
+                            <li><strong>→ Smart Data Cleaner:</strong> To clean merged data</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tool 2: Compare Files -->
+            <section class="content-section" id="compare-files">
+                <div class="tool-card">
+                    <div class="tool-header-card">
+                        <div class="tool-icon">⚖️</div>
+                        <div class="tool-title-card">
+                            <h3>2) Compare Files — مقارنة الملفات</h3>
+                            <span>مقارنة ملفين وإظهار الفروقات</span>
+                        </div>
+                    </div>
+                    <div class="lang-content ar active">
+                        <h4>1) تعريف الأداة</h4>
+                        <p>أداة مقارنة متقدمة تعمل على مستوى الصفوف والخلايا، تكتشف: الصفوف الجديدة، الصفوف المحذوفة، التغييرات في الخلايا.</p>
+                        <h4>2) بماذا تُستخدم</h4>
+                        <ul><li>تدقيق التغييرات بين إصدارين</li><li>مراجعة التحديثات في قواعد البيانات</li><li>التأكد من سلامة البيانات بعد التعديل</li></ul>
+                        <h4>3) أمثلة للاستخدام</h4>
+                        <div class="example-card">
+                            <div class="example-header"><div class="example-num">1</div><div class="example-title">مقارنة إصدارات قاعدة بيانات</div></div>
+                            <div class="example-section"><div class="example-label">المدخلات:</div><p>الإصدار القديم والجديد من قاعدة بيانات العملاء</p></div>
+                            <div class="example-section"><div class="example-label">الإجراء:</div><p>رفع الملفين → تحديد عمود المفتاح (Customer_ID) → تشغيل</p></div>
+                            <div class="example-section"><div class="example-label">الناتج:</div><p>تقرير يوضح: العملاء الجدد، المحذوفين، المعدلين</p></div>
+                        </div>
+                        <h4>4) النتائج المتوقعة</h4>
+                        <ul><li><strong>Comparison_Report:</strong> تقرير المقارنة</li><li><strong>New_Rows:</strong> الصفوف الجديدة</li><li><strong>Deleted_Rows:</strong> الصفوف المحذوفة</li><li><strong>Modified_Rows:</strong> الصفوف المعدلة</li><li><strong>Unchanged_Rows:</strong> الصفوف دون تغيير</li></ul>
+                        <h4>5) خطوات الاستخدام</h4>
+                        <ol><li>رفع الملف الأصلي (Old/Base)</li><li>رفع الملف الجديد (New/Updated)</li><li>تحديد عمود المفتاح (Key Column)</li><li>اختيار الأعمدة للمقارنة</li><li>تشغيل المقارنة</li></ol>
+                        <h4>6) نموذج التدفق</h4>
+                        <div class="flow-diagram"><div class="flow-step">Upload Old</div><div class="flow-arrow">→</div><div class="flow-step">Upload New</div><div class="flow-arrow">→</div><div class="flow-step">Select Key</div><div class="flow-arrow">→</div><div class="flow-step">Compare</div><div class="flow-arrow">→</div><div class="flow-step">Download</div></div>
+                        <h4>7) قواعد التشغيل المهمة</h4>
+                        <div class="info-box danger"><div class="info-box-title">🛑 Hard Stop</div><p>عند عدم وجود عمود مفتاح مشترك بين الملفين</p></div>
+                        <h4>8) تحليل تنفيذي</h4>
+                        <p>توفّر ساعات من المراجعة اليدوية، وتضمن عدم فقدان أي تغيير.</p>
+                    </div>
+                    <div class="lang-content en">
+                        <h4>1) Tool Definition</h4>
+                        <p>Advanced comparison tool at row and cell level, detecting: New rows, Deleted rows, Modified cells.</p>
+                        <h4>2) Use Cases</h4>
+                        <ul><li>Audit changes between versions</li><li>Review database updates</li><li>Verify data integrity after edits</li></ul>
+                        <h4>3) Practical Examples</h4>
+                        <div class="example-card">
+                            <div class="example-header"><div class="example-num">1</div><div class="example-title">Comparing Database Versions</div></div>
+                            <div class="example-section"><div class="example-label">Inputs:</div><p>Old and new versions of customer database</p></div>
+                            <div class="example-section"><div class="example-label">Procedure:</div><p>Upload files → Specify key column (Customer_ID) → Run</p></div>
+                            <div class="example-section"><div class="example-label">Output:</div><p>Report showing: new, deleted, modified customers</p></div>
+                        </div>
+                        <h4>4) Expected Outputs</h4>
+                        <ul><li><strong>Comparison_Report:</strong> Comparison summary</li><li><strong>New_Rows:</strong> New rows</li><li><strong>Deleted_Rows:</strong> Deleted rows</li><li><strong>Modified_Rows:</strong> Modified rows</li></ul>
+                        <h4>5) Operating Procedure</h4>
+                        <ol><li>Upload original file (Old/Base)</li><li>Upload new file (New/Updated)</li><li>Specify key column</li><li>Select columns to compare</li><li>Run comparison</li></ol>
+                        <h4>8) Executive Insight</h4>
+                        <p>Saves hours of manual review and ensures no change is missed.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tool 3: Duplicate Finder -->
+            <section class="content-section" id="duplicate-finder">
+                <div class="tool-card">
+                    <div class="tool-header-card">
+                        <div class="tool-icon">🔍</div>
+                        <div class="tool-title-card">
+                            <h3>3) Duplicate Finder — كاشف التكرار</h3>
+                            <span>اكتشاف ومعالجة البيانات المكررة</span>
+                        </div>
+                    </div>
+                    <div class="lang-content ar active">
+                        <h4>1) تعريف الأداة</h4>
+                        <p>أداة ذكية لاكتشاف التكرار باستخدام: مفتاح واحد (Single Key)، مفتاح مركب (Composite Key)، اختيار يدوي للاحتفاظ (Interactive Selection).</p>
+                        <h4>2) بماذا تُستخدم</h4>
+                        <ul><li>تنظيف قواعد البيانات</li><li>إزالة التكرار من قوائم العملاء</li><li>توحيد السجلات المتعددة</li></ul>
+                        <h4>3) أمثلة للاستخدام</h4>
+                        <div class="example-card">
+                            <div class="example-header"><div class="example-num">1</div><div class="example-title">تنظيف قائمة عملاء</div></div>
+                            <div class="example-section"><div class="example-label">المدخلات:</div><p>50,000 عميل، بعضهم مسجل مرتين</p></div>
+                            <div class="example-section"><div class="example-label">الإجراء:</div><p>تحديد عمود Email → اختيار وضع Interactive → مراجعة كل مجموعة</p></div>
+                            <div class="example-section"><div class="example-label">الناتج:</div><p>Cleaned_Data + Duplicates + Run_Summary</p></div>
+                        </div>
+                        <h4>4) النتائج المتوقعة</h4>
+                        <ul><li><strong>Cleaned_Data:</strong> البيانات بعد إزالة التكرار</li><li><strong>Duplicates:</strong> الصفوف المكررة</li><li><strong>Run_Summary:</strong> ملخص العملية</li></ul>
+                        <h4>5) خطوات الاستخدام</h4>
+                        <ol><li>رفع الملف</li><li>تحديد عمود (أو أعمدة) المفتاح</li><li>اختيار وضع المعالجة (Keep First / Keep Last / Interactive)</li><li>تشغيل</li><li>تحميل النتائج</li></ol>
+                        <h4>6) نموذج التدفق</h4>
+                        <div class="flow-diagram"><div class="flow-step">Upload</div><div class="flow-arrow">→</div><div class="flow-step">Select Key</div><div class="flow-arrow">→</div><div class="flow-step">Choose Mode</div><div class="flow-arrow">→</div><div class="flow-step">Run</div><div class="flow-arrow">→</div><div class="flow-step">Download</div></div>
+                        <h4>7) قواعد التشغيل المهمة</h4>
+                        <div class="info-box warning"><div class="info-box-title">⚠️ ملاحظة</div><p>في وضع Interactive: يجب مراجعة جميع المجموعات قبل التطبيق</p></div>
+                        <h4>8) تحليل تنفيذي</h4>
+                        <p>أداة أساسية لجودة البيانات، تمنع مشاكل التكرار في التحليل والتقارير.</p>
+                    </div>
+                    <div class="lang-content en">
+                        <h4>1) Tool Definition</h4>
+                        <p>Smart duplicate detection using: Single key, Composite key, Interactive selection.</p>
+                        <h4>2) Use Cases</h4>
+                        <ul><li>Clean databases</li><li>Remove duplicates from customer lists</li><li>Unify multiple records</li></ul>
+                        <h4>3) Practical Examples</h4>
+                        <div class="example-card">
+                            <div class="example-header"><div class="example-num">1</div><div class="example-title">Cleaning Customer List</div></div>
+                            <div class="example-section"><div class="example-label">Inputs:</div><p>50,000 customers, some registered twice</p></div>
+                            <div class="example-section"><div class="example-label">Procedure:</div><p>Specify Email column → Select Interactive mode → Review each group</p></div>
+                            <div class="example-section"><div class="example-label">Output:</div><p>Cleaned_Data + Duplicates + Run_Summary</p></div>
+                        </div>
+                        <h4>4) Expected Outputs</h4>
+                        <ul><li><strong>Cleaned_Data:</strong> Data after duplicate removal</li><li><strong>Duplicates:</strong> Duplicate rows</li><li><strong>Run_Summary:</strong> Operation summary</li></ul>
+                        <h4>5) Operating Procedure</h4>
+                        <ol><li>Upload file</li><li>Specify key column(s)</li><li>Choose processing mode</li><li>Run</li><li>Download results</li></ol>
+                        <h4>8) Executive Insight</h4>
+                        <p>Essential tool for data quality, prevents duplicate issues in analysis and reports.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tool 4: Smart Summary Builder -->
+            <section class="content-section" id="smart-summary">
+                <div class="tool-card">
+                    <div class="tool-header-card">
+                        <div class="tool-icon">📊</div>
+                        <div class="tool-title-card">
+                            <h3>4) Smart Summary Builder — منشئ الملخصات الذكي</h3>
+                            <span>إنشاء تقارير إحصائية وتحليلية متقدمة</span>
+                        </div>
+                    </div>
+                    <div class="lang-content ar active">
+                        <h4>1) تعريف الأداة</h4>
+                        <p>محرك إحصائي متكامل يدعم: التجميع حسب عمود أو أكثر (Group By)، 40+ عملية إحصائية (Sum, Avg, Count, Std Dev, Percentile, ...)، الترتيب والتصنيف (Ranking & Segmentation)، كشف القيم الشاذة (Outlier Detection)، الذكاء الزمني (Time Intelligence)، الصيغ والمعادلات (Formula Engine).</p>
+                        <h4>2) بماذا تُستخدم</h4>
+                        <ul><li>تحليل المبيعات والإيرادات</li><li>إنشاء لوحات المؤشرات (Dashboards)</li><li>تحليل الأداء حسب الفروع/الأقسام</li><li>التنبؤ والتحليل الزمني</li></ul>
+                        <h4>3) أمثلة للاستخدام</h4>
+                        <div class="example-card">
+                            <div class="example-header"><div class="example-num">1</div><div class="example-title">تحليل المبيعات حسب المنطقة</div></div>
+                            <div class="example-section"><div class="example-label">المدخلات:</div><p>بيانات مبيعات 12 شهر</p></div>
+                            <div class="example-section"><div class="example-label">الإجراء:</div><p>Group By: Region → Metrics: Sum(Revenue), Count(Orders), Avg(Order_Value)</p></div>
+                            <div class="example-section"><div class="example-label">الناتج:</div><p>تقرير يوضح أداء كل منطقة</p></div>
+                        </div>
+                        <h4>4) النتائج المتوقعة</h4>
+                        <ul><li><strong>Summary_Result:</strong> النتيجة الرئيسية</li><li><strong>Run_Summary:</strong> ملخص التشغيل</li><li><strong>Metric_Definitions:</strong> تعريفات المقاييس</li><li><strong>Insights:</strong> رؤى وتوصيات</li><li><strong>Time_Analysis:</strong> تحليل زمني (إن وجد)</li><li><strong>Outlier_Report:</strong> تقرير القيم الشاذة</li></ul>
+                        <h4>5) خطوات الاستخدام</h4>
+                        <ol><li>رفع الملف</li><li>تحديد أعمدة التجميع (Group By)</li><li>إضافة المقاييس (Metrics)</li><li>تحديد عمود الوقت (للتحليل الزمني)</li><li>تشغيل</li></ol>
+                        <h4>6) نموذج التدفق</h4>
+                        <div class="flow-diagram"><div class="flow-step">Upload</div><div class="flow-arrow">→</div><div class="flow-step">Group By</div><div class="flow-arrow">→</div><div class="flow-step">Add Metrics</div><div class="flow-arrow">→</div><div class="flow-step">Run</div><div class="flow-arrow">→</div><div class="flow-step">Download</div></div>
+                        <h4>7) قواعد التشغيل المهمة</h4>
+                        <div class="info-box warning"><div class="info-box-title">⚠️ ملاحظة</div><p>المقاييس الزمنية تتطلب تحديد عمود الوقت</p></div>
+                        <h4>8) تحليل تنفيذي</h4>
+                        <p>أقوى أداة تحليلية في النظام، بديل كامل لـ Pivot Tables مع ميزات إضافية.</p>
+                    </div>
+                    <div class="lang-content en">
+                        <h4>1) Tool Definition</h4>
+                        <p>Comprehensive statistical engine supporting: Group by one or more columns, 40+ statistical operations, Ranking & segmentation, Outlier detection, Time intelligence, Formula engine.</p>
+                        <h4>2) Use Cases</h4>
+                        <ul><li>Sales and revenue analysis</li><li>Creating dashboards</li><li>Performance analysis by branches/departments</li><li>Forecasting and time analysis</li></ul>
+                        <h4>3) Practical Examples</h4>
+                        <div class="example-card">
+                            <div class="example-header"><div class="example-num">1</div><div class="example-title">Sales Analysis by Region</div></div>
+                            <div class="example-section"><div class="example-label">Inputs:</div><p>12 months of sales data</p></div>
+                            <div class="example-section"><div class="example-label">Procedure:</div><p>Group By: Region → Metrics: Sum(Revenue), Count(Orders), Avg(Order_Value)</p></div>
+                            <div class="example-section"><div class="example-label">Output:</div><p>Report showing each region's performance</p></div>
+                        </div>
+                        <h4>4) Expected Outputs</h4>
+                        <ul><li><strong>Summary_Result:</strong> Main result</li><li><strong>Run_Summary:</strong> Execution summary</li><li><strong>Metric_Definitions:</strong> Metric definitions</li><li><strong>Insights:</strong> Insights and recommendations</li><li><strong>Time_Analysis:</strong> Time analysis (if applicable)</li></ul>
+                        <h4>5) Operating Procedure</h4>
+                        <ol><li>Upload file</li><li>Specify group by columns</li><li>Add metrics</li><li>Specify time column (for time analysis)</li><li>Run</li></ol>
+                        <h4>8) Executive Insight</h4>
+                        <p>Most powerful analytical tool in the system, complete Pivot Tables alternative with additional features.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tool 5: Advanced Filter & Extract -->
+            <section class="content-section" id="advanced-filter">
+                <div class="tool-card">
+                    <div class="tool-header-card">
+                        <div class="tool-icon">🔎</div>
+                        <div class="tool-title-card">
+                            <h3>5) Advanced Filter & Extract — التصفية والاستخراج المتقدم</h3>
+                            <span>تصفية بيانات Excel بشروط معقدة</span>
+                        </div>
+                    </div>
+                    <div class="lang-content ar active">
+                        <h4>1) تعريف الأداة</h4>
+                        <p>أداة تصفية متقدمة تدعم: شروط متعددة (AND/OR)، عوامل مقارنة متنوعة (=, ≠, >, <, contains, starts with, ...)، التعامل مع القيم الفارغة، استخراج الأعمدة المحددة.</p>
+                        <h4>2) بماذا تُستخدم</h4>
+                        <ul><li>استخراج بيانات محددة من ملف كبير</li><li>تقسيم البيانات حسب معايير</li><li>إعداد تقارير فرعية</li></ul>
+                        <h4>3) أمثلة للاستخدام</h4>
+                        <div class="example-card">
+                            <div class="example-header"><div class="example-num">1</div><div class="example-title">استخراج موظفي IT فوق 30 سنة</div></div>
+                            <div class="example-section"><div class="example-label">الشروط:</div><p>Department = IT AND Age > 30</p></div>
+                            <div class="example-section"><div class="example-label">الناتج:</div><p>قائمة بموظفي IT فوق 30 سنة</p></div>
+                        </div>
+                        <h4>4) النتائج المتوقعة</h4>
+                        <ul><li><strong>Filtered_Data:</strong> البيانات المصفاة</li><li><strong>Run_Summary:</strong> ملخص التصفية</li></ul>
+                        <h4>5) خطوات الاستخدام</h4>
+                        <ol><li>رفع الملف</li><li>إضافة شروط التصفية</li><li>اختيار الأعمدة للاستخراج (اختياري)</li><li>تشغيل</li></ol>
+                        <h4>6) نموذج التدفق</h4>
+                        <div class="flow-diagram"><div class="flow-step">Upload</div><div class="flow-arrow">→</div><div class="flow-step">Set Filters</div><div class="flow-arrow">→</div><div class="flow-step">Run</div><div class="flow-arrow">→</div><div class="flow-step">Download</div></div>
+                        <h4>8) تحليل تنفيذي</h4>
+                        <p>بديل قوي لتصفية Excel اليدوية، يدعم شروط معقدة ويحفظ الإعدادات.</p>
+                    </div>
+                    <div class="lang-content en">
+                        <h4>1) Tool Definition</h4>
+                        <p>Advanced filtering tool supporting: Multiple conditions (AND/OR), Various comparison operators, Handling blank values, Extracting selected columns.</p>
+                        <h4>2) Use Cases</h4>
+                        <ul><li>Extract specific data from large files</li><li>Split data by criteria</li><li>Prepare sub-reports</li></ul>
+                        <h4>3) Practical Examples</h4>
+                        <div class="example-card">
+                            <div class="example-header"><div class="example-num">1</div><div class="example-title">Extract IT Employees Over 30</div></div>
+                            <div class="example-section"><div class="example-label">Conditions:</div><p>Department = IT AND Age > 30</p></div>
+                            <div class="example-section"><div class="example-label">Output:</div><p>List of IT employees over 30</p></div>
+                        </div>
+                        <h4>4) Expected Outputs</h4>
+                        <ul><li><strong>Filtered_Data:</strong> Filtered data</li><li><strong>Run_Summary:</strong> Filter summary</li></ul>
+                        <h4>5) Operating Procedure</h4>
+                        <ol><li>Upload file</li><li>Add filter conditions</li><li>Select columns to extract (optional)</li><li>Run</li></ol>
+                        <h4>8) Executive Insight</h4>
+                        <p>Powerful alternative to manual Excel filtering, supports complex conditions and saves settings.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tool 6: Split by Column -->
+            <section class="content-section" id="split-column">
+                <div class="tool-card">
+                    <div class="tool-header-card">
+                        <div class="tool-icon">✂️</div>
+                        <div class="tool-title-card">
+                            <h3>6) Split by Column — التقسيم حسب العمود</h3>
+                            <span>تقسيم ملف Excel إلى عدة ملفات</span>
+                        </div>
+                    </div>
+                    <div class="lang-content ar active">
+                        <h4>1) تعريف الأداة</h4>
+                        <p>أداة تقسيم ذكية تفصل الملف حسب: قيمة عمود محدد، عدد الصفوف، نمط محدد.</p>
+                        <h4>2) بماذا تُستخدم</h4>
+                        <ul><li>توزيع البيانات على الأقسام</li><li>تقسيم الملفات الكبيرة</li><li>إعداد تقارير منفصلة</li></ul>
+                        <h4>3) أمثلة للاستخدام</h4>
+                        <div class="example-card">
+                            <div class="example-header"><div class="example-num">1</div><div class="example-title">تقسيم بيانات الموظفين حسب القسم</div></div>
+                            <div class="example-section"><div class="example-label">المدخلات:</div><p>ملف يحتوي موظفين من عدة أقسام</p></div>
+                            <div class="example-section"><div class="example-label">الإجراء:</div><p>تحديد عمود Department → تشغيل</p></div>
+                            <div class="example-section"><div class="example-label">الناتج:</div><p>ملف منفصل لكل قسم</p></div>
+                        </div>
+                        <h4>4) النتائج المتوقعة</h4>
+                        <ul><li>ملفات Excel منفصلة</li><li>أو ملف ZIP يحتوي جميع الملفات</li></ul>
+                        <h4>5) خطوات الاستخدام</h4>
+                        <ol><li>رفع الملف</li><li>تحديد عمود التقسيم</li><li>اختيار تنسيق الإخراج</li><li>تشغيل</li></ol>
+                        <h4>6) نموذج التدفق</h4>
+                        <div class="flow-diagram"><div class="flow-step">Upload</div><div class="flow-arrow">→</div><div class="flow-step">Select Column</div><div class="flow-arrow">→</div><div class="flow-step">Run</div><div class="flow-arrow">→</div><div class="flow-step">Download ZIP</div></div>
+                        <h4>8) تحليل تنفيذي</h4>
+                        <p>أداة مثالية لتوزيع البيانات على الفرق والأقسام.</p>
+                    </div>
+                    <div class="lang-content en">
+                        <h4>1) Tool Definition</h4>
+                        <p>Smart splitting tool that separates file by: Column value, Row count, Specific pattern.</p>
+                        <h4>2) Use Cases</h4>
+                        <ul><li>Distribute data to departments</li><li>Split large files</li><li>Prepare separate reports</li></ul>
+                        <h4>3) Practical Examples</h4>
+                        <div class="example-card">
+                            <div class="example-header"><div class="example-num">1</div><div class="example-title">Split Employee Data by Department</div></div>
+                            <div class="example-section"><div class="example-label">Inputs:</div><p>File containing employees from multiple departments</p></div>
+                            <div class="example-section"><div class="example-label">Procedure:</div><p>Specify Department column → Run</p></div>
+                            <div class="example-section"><div class="example-label">Output:</div><p>Separate file for each department</p></div>
+                        </div>
+                        <h4>4) Expected Outputs</h4>
+                        <ul><li>Separate Excel files</li><li>Or ZIP file containing all files</li></ul>
+                        <h4>5) Operating Procedure</h4>
+                        <ol><li>Upload file</li><li>Specify split column</li><li>Choose output format</li><li>Run</li></ol>
+                        <h4>8) Executive Insight</h4>
+                        <p>Ideal tool for distributing data to teams and departments.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tool 7: Merge Columns -->
+            <section class="content-section" id="merge-columns">
+                <div class="tool-card">
+                    <div class="tool-header-card">
+                        <div class="tool-icon">🔄</div>
+                        <div class="tool-title-card">
+                            <h3>7) Merge Columns — دمج الأعمدة</h3>
+                            <span>دمج أعمدة من ملفين (بديل VLOOKUP)</span>
+                        </div>
+                    </div>
+                    <div class="lang-content ar active">
+                        <h4>1) تعريف الأداة</h4>
+                        <p>أداة ربط بيانات بديلة لـ VLOOKUP: ربط ملفين باستخدام مفتاح مشترك، إضافة أعمدة من الملف الثاني إلى الأول، دعم المفاتيح المركبة.</p>
+                        <h4>2) بماذا تُستخدم</h4>
+                        <ul><li>إضافة بيانات من جدول مساعد</li><li>ربط قوائم الأسعار بالمنتجات</li><li>إضافة معلومات العملاء للطلبات</li></ul>
+                        <h4>3) أمثلة للاستخدام</h4>
+                        <div class="example-card">
+                            <div class="example-header"><div class="example-num">1</div><div class="example-title">إضافة أسعار المنتجات للطلبات</div></div>
+                            <div class="example-section"><div class="example-label">المدخلات:</div><p>ملف الطلبات + ملف قائمة الأسعار</p></div>
+                            <div class="example-section"><div class="example-label">الإجراء:</div><p>الربط باستخدام Product_ID</p></div>
+                            <div class="example-section"><div class="example-label">الناتج:</div><p>ملف الطلبات مع أعمدة السعر والوصف</p></div>
+                        </div>
+                        <h4>4) النتائج المتوقعة</h4>
+                        <ul><li><strong>Merged_Result:</strong> الملف النهائي</li><li><strong>Unmatched_Rows:</strong> الصفوف غير المطابقة</li></ul>
+                        <h4>5) خطوات الاستخدام</h4>
+                        <ol><li>رفع الملف الأساسي</li><li>رفع الملف المساعد</li><li>تحديد المفتاح في كل ملف</li><li>اختيار الأعمدة للإضافة</li><li>تشغيل</li></ol>
+                        <h4>6) نموذج التدفق</h4>
+                        <div class="flow-diagram"><div class="flow-step">Upload Base</div><div class="flow-arrow">→</div><div class="flow-step">Upload Lookup</div><div class="flow-arrow">→</div><div class="flow-step">Select Key</div><div class="flow-arrow">→</div><div class="flow-step">Run</div><div class="flow-arrow">→</div><div class="flow-step">Download</div></div>
+                        <h4>8) تحليل تنفيذي</h4>
+                        <p>بديل أسهل وأقوى من VLOOKUP، يدعم مفاتيح مركبة ويعطي تقرير بالصفوف غير المطابقة.</p>
+                    </div>
+                    <div class="lang-content en">
+                        <h4>1) Tool Definition</h4>
+                        <p>Data linking tool as VLOOKUP alternative: Link two files using common key, Add columns from second file to first, Support composite keys.</p>
+                        <h4>2) Use Cases</h4>
+                        <ul><li>Add data from lookup table</li><li>Link price lists to products</li><li>Add customer info to orders</li></ul>
+                        <h4>3) Practical Examples</h4>
+                        <div class="example-card">
+                            <div class="example-header"><div class="example-num">1</div><div class="example-title">Add Product Prices to Orders</div></div>
+                            <div class="example-section"><div class="example-label">Inputs:</div><p>Orders file + Price list file</p></div>
+                            <div class="example-section"><div class="example-label">Procedure:</div><p>Link using Product_ID</p></div>
+                            <div class="example-section"><div class="example-label">Output:</div><p>Orders file with price and description columns</p></div>
+                        </div>
+                        <h4>4) Expected Outputs</h4>
+                        <ul><li><strong>Merged_Result:</strong> Final file</li><li><strong>Unmatched_Rows:</strong> Unmatched rows</li></ul>
+                        <h4>5) Operating Procedure</h4>
+                        <ol><li>Upload base file</li><li>Upload lookup file</li><li>Specify key in each file</li><li>Select columns to add</li><li>Run</li></ol>
+                        <h4>8) Executive Insight</h4>
+                        <p>Easier and more powerful than VLOOKUP, supports composite keys and reports unmatched rows.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tool 8: Name Check -->
+            <section class="content-section" id="name-check">
+                <div class="tool-card">
+                    <div class="tool-header-card">
+                        <div class="tool-icon">✅</div>
+                        <div class="tool-title-card">
+                            <h3>8) Name Check — التحقق من الأسماء</h3>
+                            <span>التحقق من تطابق الأسماء بين قائمتين</span>
+                        </div>
+                    </div>
+                    <div class="lang-content ar active">
+                        <h4>1) تعريف الأداة</h4>
+                        <p>أداة متخصصة للتحقق من الأسماء: مقارنة قائمتين من الأسماء، اكتشاف الأسماء المتطابقة والمختلفة، دعم التطابق الغامض (Fuzzy Matching).</p>
+                        <h4>2) بماذا تُستخدم</h4>
+                        <ul><li>التدقيق في قوائم الحضور</li><li>مطابقة أسماء العملاء</li><li>التحقق من قوائم الموظفين</li></ul>
+                        <h4>3) أمثلة للاستخدام</h4>
+                        <div class="example-card">
+                            <div class="example-header"><div class="example-num">1</div><div class="example-title">مطابقة قائمة الحضور مع الموظفين</div></div>
+                            <div class="example-section"><div class="example-label">المدخلات:</div><p>قائمة الموظفين + قائمة الحضور اليومي</p></div>
+                            <div class="example-section"><div class="example-label">الناتج:</div><p>الموظفون الحاضرون + الغائبون</p></div>
+                        </div>
+                        <h4>4) النتائج المتوقعة</h4>
+                        <ul><li><strong>Matched:</strong> الأسماء المتطابقة</li><li><strong>Only_in_List_A:</strong> موجودة في القائمة الأولى فقط</li><li><strong>Only_in_List_B:</strong> موجودة في القائمة الثانية فقط</li></ul>
+                        <h4>5) خطوات الاستخدام</h4>
+                        <ol><li>رفع القائمة الأولى</li><li>رفع القائمة الثانية</li><li>تحديد عمود الاسم في كل قائمة</li><li>تشغيل</li></ol>
+                        <h4>6) نموذج التدفق</h4>
+                        <div class="flow-diagram"><div class="flow-step">Upload List A</div><div class="flow-arrow">→</div><div class="flow-step">Upload List B</div><div class="flow-arrow">→</div><div class="flow-step">Select Name Column</div><div class="flow-arrow">→</div><div class="flow-step">Run</div><div class="flow-arrow">→</div><div class="flow-step">Download</div></div>
+                        <h4>8) تحليل تنفيذي</h4>
+                        <p>أداة مثالية للتدقيق في الأسماء والتأكد من اكتمال القوائم.</p>
+                    </div>
+                    <div class="lang-content en">
+                        <h4>1) Tool Definition</h4>
+                        <p>Specialized name verification tool: Compare two name lists, Detect matching and different names, Support fuzzy matching.</p>
+                        <h4>2) Use Cases</h4>
+                        <ul><li>Audit attendance lists</li><li>Match customer names</li><li>Verify employee lists</li></ul>
+                        <h4>3) Practical Examples</h4>
+                        <div class="example-card">
+                            <div class="example-header"><div class="example-num">1</div><div class="example-title">Match Attendance with Employees</div></div>
+                            <div class="example-section"><div class="example-label">Inputs:</div><p>Employee list + Daily attendance list</p></div>
+                            <div class="example-section"><div class="example-label">Output:</div><p>Present and absent employees</p></div>
+                        </div>
+                        <h4>4) Expected Outputs</h4>
+                        <ul><li><strong>Matched:</strong> Matching names</li><li><strong>Only_in_List_A:</strong> Only in first list</li><li><strong>Only_in_List_B:</strong> Only in second list</li></ul>
+                        <h4>5) Operating Procedure</h4>
+                        <ol><li>Upload first list</li><li>Upload second list</li><li>Specify name column in each list</li><li>Run</li></ol>
+                        <h4>8) Executive Insight</h4>
+                        <p>Ideal tool for auditing names and ensuring list completeness.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tool 9: Smart Data Cleaner -->
+            <section class="content-section" id="smart-cleaner">
+                <div class="tool-card">
+                    <div class="tool-header-card">
+                        <div class="tool-icon">🧹</div>
+                        <div class="tool-title-card">
+                            <h3>9) Smart Data Cleaner — منظف البيانات الذكي</h3>
+                            <span>تنظيف وتوحيد البيانات بشكل ذكي</span>
+                        </div>
+                    </div>
+                    <div class="lang-content ar active">
+                        <h4>1) تعريف الأداة</h4>
+                        <p>أداة تنظيف متقدمة تدعم: تنظيف النصوص (Trim, Normalize Spaces, Remove Invisible)، توحيد القيم (Value Mapping)، التعامل مع الأسماء العربية/الإنجليزية، التحقق من الأرقام، Pre-Clean لحذف صفوف/أعمدة محددة.</p>
+                        <h4>2) بماذا تُستخدم</h4>
+                        <ul><li>توحيد قواعد البيانات</li><li>تنظيف البيانات المستوردة</li><li>تحسين جودة البيانات</li></ul>
+                        <h4>3) أمثلة للاستخدام</h4>
+                        <div class="example-card">
+                            <div class="example-header"><div class="example-num">1</div><div class="example-title">توحيد أسماء المدن</div></div>
+                            <div class="example-section"><div class="example-label">المشكلة:</div><p>"الرياض"، "رياض"، "Riyadh"، "riyadh" - نفس المدينة بصيغ مختلفة</p></div>
+                            <div class="example-section"><div class="example-label">الإجراء:</div><p>Value Mapping: تحديد القيم القياسية والقيم البديلة</p></div>
+                            <div class="example-section"><div class="example-label">الناتج:</div><p>جميع القيم موحدة إلى "الرياض"</p></div>
+                        </div>
+                        <h4>4) النتائج المتوقعة</h4>
+                        <ul><li><strong>Cleaned_Data:</strong> البيانات المنظفة</li><li><strong>Validation_Log:</strong> سجل التغييرات</li><li><strong>Template:</strong> قالب للاستخدام المستقبلي</li></ul>
+                        <h4>5) خطوات الاستخدام</h4>
+                        <ol><li>رفع الملف</li><li>تطبيق Pre-Clean (اختياري)</li><li>تحديد قواعد التنظيف لكل عمود</li><li>معاينة النتائج</li><li>تشغيل</li></ol>
+                        <h4>6) نموذج التدفق</h4>
+                        <div class="flow-diagram"><div class="flow-step">Upload</div><div class="flow-arrow">→</div><div class="flow-step">Pre-Clean</div><div class="flow-arrow">→</div><div class="flow-step">Set Rules</div><div class="flow-arrow">→</div><div class="flow-step">Preview</div><div class="flow-arrow">→</div><div class="flow-step">Run</div><div class="flow-arrow">→</div><div class="flow-step">Download</div></div>
+                        <h4>7) قواعد التشغيل المهمة</h4>
+                        <div class="info-box warning"><div class="info-box-title">⚠️ ملاحظة</div><p>استخدم Preview قبل التشغيل النهائي للتحقق من النتائج</p></div>
+                        <h4>8) تحليل تنفيذي</h4>
+                        <p>أداة أساسية لجودة البيانات، تضمن توحيد ودقة المعلومات قبل التحليل.</p>
+                    </div>
+                    <div class="lang-content en">
+                        <h4>1) Tool Definition</h4>
+                        <p>Advanced cleaning tool supporting: Text cleaning (Trim, Normalize Spaces, Remove Invisible), Value mapping, Arabic/English name handling, Number validation, Pre-Clean for deleting specific rows/columns.</p>
+                        <h4>2) Use Cases</h4>
+                        <ul><li>Standardize databases</li><li>Clean imported data</li><li>Improve data quality</li></ul>
+                        <h4>3) Practical Examples</h4>
+                        <div class="example-card">
+                            <div class="example-header"><div class="example-num">1</div><div class="example-title">Standardize City Names</div></div>
+                            <div class="example-section"><div class="example-label">Problem:</div><p>"Riyadh", "riyadh", "الرياض" - same city in different forms</p></div>
+                            <div class="example-section"><div class="example-label">Procedure:</div><p>Value Mapping: specify standard and alternative values</p></div>
+                            <div class="example-section"><div class="example-label">Output:</div><p>All values standardized to "Riyadh"</p></div>
+                        </div>
+                        <h4>4) Expected Outputs</h4>
+                        <ul><li><strong>Cleaned_Data:</strong> Cleaned data</li><li><strong>Validation_Log:</strong> Change log</li><li><strong>Template:</strong> Template for future use</li></ul>
+                        <h4>5) Operating Procedure</h4>
+                        <ol><li>Upload file</li><li>Apply Pre-Clean (optional)</li><li>Specify cleaning rules for each column</li><li>Preview results</li><li>Run</li></ol>
+                        <h4>8) Executive Insight</h4>
+                        <p>Essential data quality tool, ensures standardization and accuracy before analysis.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Tool Selection Guide -->
+            <section class="content-section" id="tool-selection">
+                <div class="section-header">
+                    <h2>🎯 كيف أختار الأداة المناسبة؟</h2>
+                    <p>دليل سريع لاختيار الأداة الصحيحة حسب الهدف</p>
+                </div>
+
+                <div class="lang-content ar active">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>إذا كان هدفي...</th><th>استخدم...</th><th>السبب</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>دمج ملفات Excel متعددة</td><td><strong>Merge Files</strong></td><td>يدمج عدة ملفات في ملف واحد مع تتبع المصدر</td></tr>
+                                <tr><td>مقارنة نسختين من نفس الملف</td><td><strong>Compare Files</strong></td><td>يكتشف التغييرات بدقة</td></tr>
+                                <tr><td>إزالة التكرار من البيانات</td><td><strong>Duplicate Finder</strong></td><td>يدعم المفاتيح المركبة والاختيار اليدوي</td></tr>
+                                <tr><td>تحليل البيانات وإنشاء تقارير</td><td><strong>Smart Summary Builder</strong></td><td>40+ عملية إحصائية + تحليل زمني</td></tr>
+                                <tr><td>استخراج بيانات محددة</td><td><strong>Advanced Filter & Extract</strong></td><td>شروط معقدة AND/OR</td></tr>
+                                <tr><td>تقسيم ملف إلى عدة ملفات</td><td><strong>Split by Column</strong></td><td>يفصل حسب قيمة العمود</td></tr>
+                                <tr><td>ربط بيانات من ملفين</td><td><strong>Merge Columns</strong></td><td>بديل VLOOKUP أسهل وأقوى</td></tr>
+                                <tr><td>التحقق من تطابق قائمتين</td><td><strong>Name Check</strong></td><td>مخصص للأسماء والقيم النصية</td></tr>
+                                <tr><td>تنظيف وتوحيد البيانات</td><td><strong>Smart Data Cleaner</strong></td><td>تنظيف ذكي مع قابلية التكرار</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>🔄 تسلسل العمليات الشائع:</h4>
+                    <div class="flow-diagram">
+                        <div class="flow-step">Smart Data Cleaner</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Duplicate Finder</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Merge Files</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Smart Summary Builder</div>
+                    </div>
+                </div>
+
+                <div class="lang-content en">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>If my goal is...</th><th>Use...</th><th>Reason</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Merge multiple Excel files</td><td><strong>Merge Files</strong></td><td>Merges multiple files with source tracking</td></tr>
+                                <tr><td>Compare two versions of same file</td><td><strong>Compare Files</strong></td><td>Detects changes accurately</td></tr>
+                                <tr><td>Remove duplicates from data</td><td><strong>Duplicate Finder</strong></td><td>Supports composite keys and manual selection</td></tr>
+                                <tr><td>Analyze data and create reports</td><td><strong>Smart Summary Builder</strong></td><td>40+ statistical operations + time analysis</td></tr>
+                                <tr><td>Extract specific data</td><td><strong>Advanced Filter & Extract</strong></td><td>Complex AND/OR conditions</td></tr>
+                                <tr><td>Split file into multiple files</td><td><strong>Split by Column</strong></td><td>Splits by column value</td></tr>
+                                <tr><td>Link data from two files</td><td><strong>Merge Columns</strong></td><td>Easier and stronger VLOOKUP alternative</td></tr>
+                                <tr><td>Verify matching between two lists</td><td><strong>Name Check</strong></td><td>Specialized for names and text values</td></tr>
+                                <tr><td>Clean and standardize data</td><td><strong>Smart Data Cleaner</strong></td><td>Smart cleaning with repeatability</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>🔄 Common Operation Sequence:</h4>
+                    <div class="flow-diagram">
+                        <div class="flow-step">Smart Data Cleaner</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Duplicate Finder</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Merge Files</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Smart Summary Builder</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Best Sequence -->
+            <section class="content-section" id="best-sequence">
+                <div class="section-header">
+                    <h2>⚡ أفضل تسلسل تشغيلي لاستخدام النظام</h2>
+                    <p>التسلسل الأمثل للحصول على أفضل النتائج</p>
+                </div>
+
+                <div class="lang-content ar active">
+                    <h4>🔹 التسلسل الموصى به:</h4>
+                    
+                    <div class="example-card">
+                        <div class="example-header"><div class="example-num">1</div><div class="example-title">Smart Data Cleaner</div></div>
+                        <div class="example-section"><div class="example-label">الهدف:</div><p>تنظيف البيانات وتوحيدها قبل أي عملية</p></div>
+                        <div class="example-section"><div class="example-label">النتيجة:</div><p>بيانات نظيفة وموحدة</p></div>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-header"><div class="example-num">2</div><div class="example-title">Duplicate Finder</div></div>
+                        <div class="example-section"><div class="example-label">الهدف:</div><p>إزالة التكرار من البيانات المنظفة</p></div>
+                        <div class="example-section"><div class="example-label">النتيجة:</div><p>بيانات فريدة بدون تكرار</p></div>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-header"><div class="example-num">3</div><div class="example-title">Merge Files / Merge Columns</div></div>
+                        <div class="example-section"><div class="example-label">الهدف:</div><p>دمج البيانات من مصادر متعددة</p></div>
+                        <div class="example-section"><div class="example-label">النتيجة:</div><p>ملف مركزي شامل</p></div>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-header"><div class="example-num">4</div><div class="example-title">Smart Summary Builder</div></div>
+                        <div class="example-section"><div class="example-label">الهدف:</div><p>تحليل البيانات وإنشاء التقارير</p></div>
+                        <div class="example-section"><div class="example-label">النتيجة:</div><p>تقارير تحليلية جاهزة</p></div>
+                    </div>
+
+                    <h4>🔹 تسلسلات أخرى حسب السيناريو:</h4>
+                    
+                    <div class="info-box"><div class="info-box-title">سيناريو: مراجعة التغييرات</div><p>Compare Files → Smart Summary Builder (لتحليل الفروقات)</p></div>
+                    <div class="info-box"><div class="info-box-title">سيناريو: توزيع التقارير</div><p>Smart Summary Builder → Split by Column (حسب القسم)</p></div>
+                    <div class="info-box"><div class="info-box-title">سيناريو: التحقق من البيانات</div><p>Name Check → Compare Files → Smart Data Cleaner</p></div>
+                </div>
+
+                <div class="lang-content en">
+                    <h4>🔹 Recommended Sequence:</h4>
+                    
+                    <div class="example-card">
+                        <div class="example-header"><div class="example-num">1</div><div class="example-title">Smart Data Cleaner</div></div>
+                        <div class="example-section"><div class="example-label">Goal:</div><p>Clean and standardize data before any operation</p></div>
+                        <div class="example-section"><div class="example-label">Result:</div><p>Clean and standardized data</p></div>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-header"><div class="example-num">2</div><div class="example-title">Duplicate Finder</div></div>
+                        <div class="example-section"><div class="example-label">Goal:</div><p>Remove duplicates from cleaned data</p></div>
+                        <div class="example-section"><div class="example-label">Result:</div><p>Unique data without duplicates</p></div>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-header"><div class="example-num">3</div><div class="example-title">Merge Files / Merge Columns</div></div>
+                        <div class="example-section"><div class="example-label">Goal:</div><p>Merge data from multiple sources</p></div>
+                        <div class="example-section"><div class="example-label">Result:</div><p>Comprehensive central file</p></div>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-header"><div class="example-num">4</div><div class="example-title">Smart Summary Builder</div></div>
+                        <div class="example-section"><div class="example-label">Goal:</div><p>Analyze data and create reports</p></div>
+                        <div class="example-section"><div class="example-label">Result:</div><p>Ready analytical reports</p></div>
+                    </div>
+
+                    <h4>🔹 Other Sequences by Scenario:</h4>
+                    
+                    <div class="info-box"><div class="info-box-title">Scenario: Review Changes</div><p>Compare Files → Smart Summary Builder (to analyze differences)</p></div>
+                    <div class="info-box"><div class="info-box-title">Scenario: Distribute Reports</div><p>Smart Summary Builder → Split by Column (by department)</p></div>
+                    <div class="info-box"><div class="info-box-title">Scenario: Data Verification</div><p>Name Check → Compare Files → Smart Data Cleaner</p></div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <section class="content-section">
+                <div class="lang-content ar active" style="text-align: center;">
+                    <h3>📘 دليل المستخدم الرسمي — Datacorex Tools Suite V5.0.0</h3>
+                    <p>نظام متكامل لمعالجة بيانات Excel</p>
+                    <p style="color: var(--gray); margin-top: 20px;">
+                        <span class="tag tag-primary">Local Processing</span>
+                        <span class="tag tag-success">Privacy First</span>
+                        <span class="tag tag-warning">Offline Mode</span>
+                    </p>
+                    <p style="margin-top: 30px; font-size: 13px; color: var(--gray);">© 2025 Datacorex Tools Suite — جميع الحقوق محفوظة</p>
+                </div>
+
+                <div class="lang-content en" style="text-align: center;">
+                    <h3>📘 Official User Manual — Datacorex Tools Suite V5.0.0</h3>
+                    <p>Integrated Excel Data Processing System</p>
+                    <p style="color: var(--gray); margin-top: 20px;">
+                        <span class="tag tag-primary">Local Processing</span>
+                        <span class="tag tag-success">Privacy First</span>
+                        <span class="tag tag-warning">Offline Mode</span>
+                    </p>
+                    <p style="margin-top: 30px; font-size: 13px; color: var(--gray);">© 2025 Datacorex Tools Suite — All Rights Reserved</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function setLang(lang) {
+            document.body.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(lang)) btn.classList.add('active');
+            });
+            document.querySelectorAll('.lang-content').forEach(content => content.classList.remove('active'));
+            document.querySelectorAll('.' + lang).forEach(content => content.classList.add('active'));
+            localStorage.setItem('datacorex_manual_lang', lang);
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('datacorex_manual_lang') || 'ar';
+            setLang(savedLang);
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+        
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 200) current = section.getAttribute('id');
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
